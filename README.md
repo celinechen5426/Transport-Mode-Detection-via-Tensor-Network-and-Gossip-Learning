@@ -24,10 +24,10 @@
 <details>
   <summary><b>Data Preparation</b> — <code>src.data_preparation.py</code></summary>
   <ul>
-    <li><code>assign_trajectories</code>: segment trajectories</li>
     <li><code>DataPreparation</code>: compute motion features</li>
     <li><code>timeseries_dataset</code>: include previous motion features</li>
     <li><code>postprocess</code>: smooth predictions to reduce fluctuations</li>
+    <li><code>assign_trajectories</code>: segment trajectories</li>
     <li><code>generate_synthetic_users</code>: create synthetic trajectories by adding Gaussian noise (latitude, longitude)</li>
   </ul>
 </details>
