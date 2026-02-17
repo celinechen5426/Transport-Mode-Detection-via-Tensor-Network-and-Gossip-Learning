@@ -1,6 +1,6 @@
 <p align="center">
-  <h1 align="center">🌐 GL-TN TMD</h1>
-  <h3 align="center">Gossip Learning with Tensor Network-Based Transport Mode Detection</h3>
+  <h1 align="center">🌐 TN-GL TMD</h1>
+  <h3 align="center">Tensor Network with Gossip Learning Transport Mode Detection</h3>
 </p>
 
 ---
