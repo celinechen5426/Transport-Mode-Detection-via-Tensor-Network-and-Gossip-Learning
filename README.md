@@ -12,56 +12,11 @@
 </p>
 
 
-## Key Results
-
-<div align="center">
-
-|                  | **Mathematics**<br>Erdős Overlap ↓ | **Kernel A100**<br>TriMul ↓ | **Kernel H100**<br>TriMul ↓ | **Algorithms**<br>AtCoder ↑ | **Biology**<br>Denoising ↑ |
-|------------------|:----------------------------------:|:---------------------------:|:---------------------------:|:---------------------------:|:--------------------------:|
-| Best Human       | 0.380927                           | 4531 μs                     | 1371 μs                     | 566,997                     | 0.64                       |
-| Prev. Best AI    | 0.380924                           | —                           | —                           | 558,026                     | —                          |
-| **TTT-Discover** | **0.380876**                       | **2198 μs**                 | **1161 μs**                 | **567,062**                 | **0.71**                   |
-
-</div>
-
 ## Main Function
 
-<!-- Full Horizontal Pipeline -->
-<div style="display:flex; align-items:center; justify-content:center; gap:25px;">
-
-  <!-- Process -->
-  <div style="background:#f8fafc; padding:14px 18px; border-radius:14px; border:1.2px solid #c4b5fd; box-shadow:0 3px 8px rgba(0,0,0,0.05); text-align:center; width:180px;">
-    <span style="font-size:15px; color:#6d28d9;"><b>Process Raw GPS Data</b></span><br>
-    <span style="font-size:13px; color:#64748b;">Motion features</span>
-  </div>
-
-  <!-- Arrow -->
-  <div style="font-size:24px; color:#94a3b8;">
-    ➜
-  </div>
-
-  <!-- Path A -->
-  <div style="background:#f8fafc; padding:14px 18px; border-radius:14px; border:1.2px solid #6ee7b7; box-shadow:0 3px 8px rgba(0,0,0,0.05); text-align:center; width:180px;">
-    <b style="font-size:13px; color:#047857;">PATH A</b><br>
-    <span style="font-size:16px;">👤</span><br>
-    <span style="font-size:15px; color:#065f46;"><b>Train Locally</b></span><br>
-    <span style="font-size:13px; color:#64748b;">Per-user models</span>
-  </div>
-
-  <!-- VS -->
-  <div style="font-size:16px; font-weight:600; color:#94a3b8;">
-    VS
-  </div>
-
-  <!-- Path B -->
-  <div style="background:#f8fafc; padding:14px 18px; border-radius:14px; border:1.2px solid #fdba74; box-shadow:0 3px 8px rgba(0,0,0,0.05); text-align:center; width:180px;">
-    <b style="font-size:13px; color:#c2410c;">PATH B</b><br>
-    <span style="font-size:16px;">💬</span><br>
-    <span style="font-size:15px; color:#9a3412;"><b>Gossip Learning</b></span><br>
-    <span style="font-size:13px; color:#64748b;">Distributed simulation</span>
-  </div>
-
-</div>
+<p align="center">
+  <img src="figures/mainfunction.svg" width="800" />
+</p>
 
 
 ## Helper Functions
@@ -104,97 +59,4 @@
 </details>
 
 
-
-<details>
-<p align="center">
-  <img src="assets/erdos.png" width="800">
-</p>
-
-<div align="center">
-
-| Task | Erdős Min. Overlap ↓ | Autocorr. (AC1) ↓ | Autocorr. (AC2) ↑ |
-|------|:--------------------:|:-----------------:|:-----------------:|
-| Best Human | 0.380927 | 1.50973 | 0.9015 |
-| Prev. Best AI | 0.380924 | 1.50314 | 0.9610 |
-| **TTT-Discover** | **0.380876** | **1.50287** | 0.9591 |
-
-</div>
-
-
-
-
-
-
-</details>
-
-<details>
-<summary><b>Kernel Engineering</b> — GPUMode TriMul competition for triangular matrix multiplication</summary>
-
-<div align="center">
-
-| Task | A100 ↓ | H100 ↓ | B200 ↓ | MI300x ↓ |
-|------|:------:|:------:|:------:|:--------:|
-| Best Human | 4531 μs | 1371 μs | 1005 μs | 2462 μs |
-| **TTT-Discover** | **2198 μs** | **1161 μs** | **905 μs** | **1596 μs** |
-
-</div>
-
-</details>
-
-<details>
-<summary><b>Algorithm Engineering</b> — AtCoder Heuristic Contests on real-world optimization [<a href="https://atcoder.jp/contests/ahc039/submissions/72633477">AHC39</a>] [<a href="https://atcoder.jp/contests/ahc058/submissions/72633508">AHC58</a>]</summary>
-
-<div align="center">
-
-| Task | AHC39 (Geometry) ↑ | AHC58 (Scheduling) ↑ |
-|------|:------------------:|:--------------------:|
-| Best Human | 566,997 | 847,674,723 |
-| Prev. Best AI | 558,026 | 848,373,282 |
-| **TTT-Discover** | **567,062** | **848,414,228** |
-
-</div>
-
-</details>
-
-<details>
-<summary><b>Biology</b> — Single-cell RNA-seq denoising on OpenProblems benchmark</summary>
-
-<div align="center">
-
-| Task | PBMC ↑ | Tabula ↑ |
-|------|:------:|:--------:|
-| Best Human | 0.64 | 0.64 |
-| **TTT-Discover** | **0.71** | **0.73** |
-
-</div>
-
-</details>
-
-## Acknowledgments
-
-This work builds on several outstanding projects and communities:
-
-- **[GPU Mode](https://github.com/gpu-mode)** — Community for GPU kernel optimization and the TriMul competition
-- **[ALE-Bench](https://github.com/PLACEHOLDER)** — AtCoder-based benchmark for LLM evaluation
-- **[AlphaEvolve](https://deepmind.google/discover/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/)** — DeepMind's evolutionary coding agent
-- **[OpenEvolve](https://github.com/codelion/openevolve)** — Open-source implementation of AlphaEvolve
-- **[Tinker](https://github.com/PLACEHOLDER)** — LLM training recipes and RL framework
-
-## Citation
-
-```bibtex
-@article{ttt-discover2026,
-  title   = {Learning to Discover at Test Time},
-  author  = {Yuksekgonul, Mert and Koceja, Daniel and Li, Xinhao 
-             and Bianchi, Federico and McCaleb, Jed and Wang, Xiaolong 
-             and Kautz, Jan and Choi, Yejin and Zou, James 
-             and Guestrin, Carlos and Sun, Yu},
-  journal = {arXiv preprint arXiv:2601.16175},
-  year    = {2026}
-}
-```
-
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
