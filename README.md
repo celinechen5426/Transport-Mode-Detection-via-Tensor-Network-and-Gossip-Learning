@@ -22,7 +22,7 @@
 ## Helper Functions
 
 <details>
-  <summary><b>Data Preparation</b> — <code>data_preparation.py</code></summary>
+  <summary><b>Data Preparation</b> — <code>src.data_preparation.py</code></summary>
   <ul>
     <li><code>assign_trajectories</code>: segment trajectories</li>
     <li><code>DataPreparation</code>: compute motion features</li>
@@ -33,7 +33,7 @@
 </details>
 
 <details>
-  <summary><b>Tensor Network Multiclassification</b> — <code>tn_classification.py</code></summary>
+  <summary><b>Tensor Network Multiclassification</b> — <code>src.tn_classification.py</code></summary>
   <ul>
     <li><code>train_label</code>: train a binary TN model for each label
       <ul>
@@ -50,7 +50,7 @@
 </details>
 
 <details>
-  <summary><b>Gossip Learning Communication</b> — <code>gl_communication.py</code></summary>
+  <summary><b>Gossip Learning Communication</b> — <code>src.gl_communication.py</code></summary>
   <ul>
     <li><code>GLNode</code>: represents a real or synthetic user, storing the model and performing updates</li>
     <li><code>run_gossip_simulation</code>: simulate gossip learning among spatiotemporally proximate users</li>
