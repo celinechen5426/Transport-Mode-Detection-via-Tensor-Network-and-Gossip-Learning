@@ -8,7 +8,7 @@
 **GL-TN TMD** performs decentralized gossip learning with tensor network for privacy-preserving and resilient transport mode detection. Each user employs a TN-based classifier to achieve lightweight and interpretable modeling of high-dimensional trajectory features. Decentralized gossip learning eliminates the need for a central server while alleviating challenges associated with non-IID data through peer-to-peer model exchange.
 
 <p align="center">
-  <img src="figures/framework.svg" width="800" />
+  <img src="figures/framework.svg" width="600" />
 </p>
 
 
