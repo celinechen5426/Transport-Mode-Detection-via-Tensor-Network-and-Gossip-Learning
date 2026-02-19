@@ -5,7 +5,7 @@
     > *Intermediate data.* Used to create "3_Trajectories_add_window.csv".
 
 * **[3_Trajectories_add_window.csv](https://drive.google.com/file/d/1_MouGLctzsrxAg4uNCPM8AroR0BtGPOZ/view?usp=drive_link)**
-    > 🚀 **Core Dataset:** Used for **Local Training** and **Gossip Simulation**.
+    > ⚛︎ **Core Dataset:** Used for **Local Training** and **Gossip Simulation**.
 
 * **[4_Trajectories_syn.csv](https://drive.google.com/file/d/1nC7uC6zeoZeFaFPq3XJEA0Zx0lwW3MDo/view?usp=drive_link)**
     > 🧪 **Synthetic Data:** Specifically used for **Gossip Simulation** experiments.
