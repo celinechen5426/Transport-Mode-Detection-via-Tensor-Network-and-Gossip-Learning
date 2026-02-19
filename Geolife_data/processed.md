@@ -8,4 +8,4 @@
     > ⚛︎ **Core Dataset:** Used for **Local Training** and **Gossip Simulation**.
 
 * **[4_Trajectories_syn.csv](https://drive.google.com/file/d/1nC7uC6zeoZeFaFPq3XJEA0Zx0lwW3MDo/view?usp=drive_link)**
-    > 🧪 **Synthetic Data:** Specifically used for **Gossip Simulation** experiments.
+    > 🧪 **Synthetic Data:** Used for **Gossip Simulation**.
