@@ -62,7 +62,7 @@
 ## Experiment
 
 <details>
-  <summary><b>Train locally</b> - bond dimension 3 </summary>
+  <summary><b>Train locally</b> - bond dimension 3, local dimension 6 </summary>
 
 | User ID | Epochs | Train Acc (%) | Test Acc (%) | Post-Test Acc (%) |
 | :--- | :--- | :--- | :--- | :--- |
@@ -133,7 +133,7 @@
 
 
 <details>
-  <summary><b>Train locally</b> - bond dimension 9 </summary>
+  <summary><b>Train locally</b> - bond dimension 9, local dimension 6 </summary>
 
 | User ID | Epochs | Train Acc (%) | Test Acc (%) | Post-Test Acc (%) |
 | :--- | :--- | :--- | :--- | :--- |
@@ -203,6 +203,78 @@
 <p align="left">
   <img src="figures/mode_accuracy_1.svg" width="500" />
 </p>
+
+</details>
+
+
+
+<details>
+  <summary><b>Gossip learning</b> - bond dimension 3, local dimension 9 </summary>
+
+| User ID | Epochs | Train Acc (%) | Test Acc (%) |
+| :--- | :--- | :--- | :--- |
+| User 10 | 1 | 82.45 | 82.20 |
+| User 20 | 1 | 82.18 | 81.48 |
+| User 21 | 10 | 90.70 | 90.34 |
+| User 52 | 1 | 61.79 | 61.61 |
+| User 53 | 10 | 75.53 | 65.00 |
+| User 56 | 5 | 70.94 | 69.38 |
+| User 58 | 1 | 63.46 | 64.19 |
+| User 62 | 1 | 69.79 | 69.43 |
+| User 64 | 1 | 68.89 | 68.61 |
+| User 65 | 1 | 71.37 | 71.13 |
+| User 67 | 1 | 71.55 | 71.69 |
+| User 68 | 1 | 64.02 | 64.24 |
+| User 69 | 10 | 60.66 | 60.07 |
+| User 73 | 5 | 92.80 | 93.02 |
+| User 75 | 5 | 67.64 | 68.68 |
+| User 76 | 1 | 100.00 | 100.00 |
+| User 78 | 5 | 70.73 | 70.03 |
+| User 80 | 5 | 54.10 | 60.47 |
+| User 81 | 5 | 51.49 | 51.27 |
+| User 82 | 1 | 85.54 | 85.69 |
+| User 84 | 1 | 62.89 | 62.67 |
+| User 85 | 1 | 66.29 | 65.91 |
+| User 86 | 3 | 86.83 | 89.29 |
+| User 87 | 1 | 100.00 | 100.00 |
+| User 89 | 5 | 85.43 | 88.21 |
+| User 91 | 1 | 70.86 | 69.54 |
+| User 92 | 5 | 82.28 | 86.09 |
+| User 96 | 1 | 81.90 | 72.17 |
+| User 97 | 1 | 91.31 | 90.43 |
+| User 98 | 5 | 60.71 | 55.71 |
+| User 101 | 10 | 90.21 | 85.66 |
+| User 102 | 10 | 62.51 | 61.54 |
+| User 104 | 1 | 100.00 | 100.00 |
+| User 105 | 5 | 58.01 | 58.25 |
+| User 106 | 1 | 100.00 | 100.00 |
+| User 107 | 5 | 56.60 | 55.00 |
+| User 108 | 10 | 73.90 | 70.10 |
+| User 110 | 5 | 98.87 | 99.10 |
+| User 111 | 10 | 71.31 | 71.05 |
+| User 112 | 1 | 82.04 | 82.23 |
+| User 114 | 10 | 66.67 | 83.33 |
+| User 115 | 1 | 96.32 | 96.57 |
+| User 117 | 5 | 87.14 | 80.33 |
+| User 125 | 1 | 54.53 | 54.38 |
+| User 126 | 1 | 62.59 | 62.88 |
+| User 128 | 1 | 62.58 | 62.88 |
+| User 129 | 10 | 62.76 | 63.08 |
+| User 136 | 1 | 100.00 | 100.00 |
+| User 138 | 20 | 86.11 | 86.20 |
+| User 139 | 10 | 58.21 | 58.02 |
+| User 141 | 1 | 79.12 | 78.82 |
+| User 144 | 5 | 80.34 | 80.00 |
+| User 153 | 1 | 63.26 | 63.93 |
+| User 154 | 5 | 69.81 | 70.66 |
+| User 161 | 5 | 74.62 | 75.76 |
+| User 163 | 1 | 73.09 | 73.06 |
+| User 167 | 1 | 63.62 | 63.21 |
+| User 170 | 5 | 86.07 | 85.65 |
+| User 174 | 5 | 89.44 | 93.83 |
+| User 175 | 20 | 58.47 | 58.33 |
+| User 179 | 1 | 57.54 | 57.75 |
+| **Average** | | **74.92%** | **74.76%** |
 
 </details>
 
