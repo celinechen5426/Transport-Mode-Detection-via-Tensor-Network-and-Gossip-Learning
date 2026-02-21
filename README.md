@@ -71,7 +71,7 @@
 </details>
 
 
-## Experiment
+## Experiments
 
 <details>
   <summary><b>Train locally</b> - bond dimension 3, local dimension 6 </summary>
