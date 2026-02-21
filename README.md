@@ -14,13 +14,15 @@
 
 ## Results
 
-| Model | Configuration | Train Acc | Test Acc | Post-Test Acc |
-|-------|---------------|-----------|----------|---------------|
-| SVM | Regularization: 4 | 72.17% | 70.93% | — |
-| Decision Tree | Max. depth of tree: 8 | 78.88% | 71.23% | — |
-| Random Forest | No. of trees: 85 | 79.39% | 72.51% | — |
-| MLP | Hidden layer size: (100,) | 67.22% | 65.93% | — |
-| **TN** *(Ours)* | Bond dimension: 9 | 80.18% | 77.39% | **80.14%** |
+| Model | Configuration | Train Acc | Test Acc |
+|-------|---------------|-----------|----------|
+| SVM | Regularization: 4 | 72.17% | 70.93% |
+| Decision Tree | Max. depth of tree: 8 | 78.88% | 71.23% |
+| Random Forest | No. of trees: 85 | 79.39% | 72.51% |
+| MLP | Hidden layer size: (100,) | 67.22% | 65.93% |
+| **TN** *(Ours)* | Bond dimension: 9 | 80.18% | 77.39% (**80.14%**†) |
+
+† After post-processing smoothing.
 
 ## Main Function
 
