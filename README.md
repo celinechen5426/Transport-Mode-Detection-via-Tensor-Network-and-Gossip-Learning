@@ -276,6 +276,10 @@
 | User 179 | 1 | 57.54 | 57.75 |
 | **Average** | | **74.92%** | **74.76%** |
 
+<p align="left">
+  <img src="figures/mode_accuracy_2.svg" width="500" />
+</p>
+
 </details>
 
 
