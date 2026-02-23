@@ -20,7 +20,8 @@
 | DT | Max. depth of tree: 8 | 78.88% | 71.23% |
 | RF | No. of trees: 85 | 79.39% | 72.51% |
 | MLP | Hidden layer size: (100,) | 67.22% | 65.93% |
-| **TN** *(Ours)* | Bond dimension: 9 | 80.18% | 77.39% (**80.14%**†) |
+| **TN** | Bond dimension: 9 | 80.18% | 77.39% (**80.14%**†) |
+| **TN-GL** | Bond dimension: 9 | 80.88% | 78.32% |
 
 † After post-processing smoothing.
 
