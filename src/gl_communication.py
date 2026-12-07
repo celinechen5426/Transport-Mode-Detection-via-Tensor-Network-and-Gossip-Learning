@@ -19,7 +19,6 @@ class GLNode:
         self.tau = tau
         self.alpha = alpha
         self.model_age = 0
-
         self.train_args = train_args
 
         # trajectory segments pointer
@@ -42,7 +41,6 @@ class GLNode:
         for label in self.model.keys():
             if label not in peer.model:
                 continue
-
             K_uv[label] = []
             for i, (core_u, core_v) in enumerate(zip(self.model[label], peer.model[label])):
                 sim = self.cosine_similarity(np.array(core_u.flatten()), np.array(core_v.flatten()))
@@ -72,7 +70,7 @@ class GLNode:
         self.model_age = max(t_u, t_v)
 
     # UpdateModel (in Algorithm GLTN)
-    def update_model(self, df_traj, feature_maps=None, verbose=False):
+    def update_model(self, df_traj, feature_map=None, verbose=False):
         """
         Local TN update on one trajectory segment
         """
@@ -86,7 +84,7 @@ class GLNode:
                 df_train_full=df_traj,
                 train_args = self.train_args,
                 MPO_models=self.model,
-                feature_map=feature_maps.get(label) if feature_maps else None,
+                feature_map=feature_map if feature_map else None,
                 verbose=verbose
             )
             self.model[label] = MPO
@@ -94,7 +92,7 @@ class GLNode:
         self.model_age += num_points
 
     # One communication + update round
-    def step(self, peer, feature_maps=None):
+    def step(self, peer, feature_map=None):
         """
         One gossip round = one trajectory segment
         """
@@ -105,7 +103,7 @@ class GLNode:
 
         # Gossip merge then update
         self.merge_cores(peer)
-        self.update_model(df_traj, feature_maps)
+        self.update_model(df_traj, feature_map)
 
         self.traj_ptr += 1
         return True
@@ -120,7 +118,7 @@ def generate_GLNode(df, train_args, alpha=0.5, tau=0.5):
         nodes[uid] = GLNode(uid, g, alpha, tau, train_args)
     return nodes
 
-def run_gossip_simulation(df_real, df_syn, train_args, feature_maps=None, alpha=0.5, tau=0.5):
+def run_gossip_simulation(df_real, df_syn, train_args, feature_map=None, alpha=0.5, tau=0.5):
     """
     Execute P2P Gossip Learning simulation.
     """
@@ -162,7 +160,7 @@ def run_gossip_simulation(df_real, df_syn, train_args, feature_maps=None, alpha=
             u_type = "REAL" if is_real else "SYN "
             p_type = "REAL" if "syn" not in peer_id else "SYN "
             print(f"\n[{u_type} {uid}] <-- [{p_type} {peer_id}]")
-            res = node.step(peer_node, feature_maps)
+            res = node.step(peer_node, feature_map)
             active = active or res
         round = round + 1
 
@@ -173,11 +171,11 @@ def run_gossip_simulation(df_real, df_syn, train_args, feature_maps=None, alpha=
             continue  # only train the real users
         node = nodes[uid]
         print(f"\n[REAL {uid}]")
-        node.update_model(node.df, feature_maps, verbose=True)
+        node.update_model(node.df, feature_map, verbose=True)
 
     return nodes
 
-def gossip_evaluation(nodes, train_args, feature_maps, purpose, df_real=None, df_syn=None, alpha=0.5, tau=0.5):
+def gossip_evaluation(nodes, train_args, feature_map, purpose, df_real=None, df_syn=None, alpha=0.5, tau=0.5):
     """
     Evaluate gossip learning models.
 
@@ -225,12 +223,13 @@ def gossip_evaluation(nodes, train_args, feature_maps, purpose, df_real=None, df
         u_type = "REAL" if "syn" not in node_id else "SYN"
         print(f"\n[{u_type} {node_id}]")
 
-        acc, label_acc, label_scores, y_pred = evaluate(node.df, node.model, feature_maps, purpose)
-        labels = list(node.model.keys())
+        node.df = node.df.sort_values("orig_idx").reset_index(drop=True)
+        acc, label_acc, label_scores, y_pred = evaluate(node.df, node.model, feature_map, purpose)
+        labels = list(node.model.keys())+list(node.df["label"].unique())
 
         all_acc.append(acc)
         for label in labels:
-            label_acc_collect[label].append(label_acc[label])
+            label_acc_collect[label].append(label_acc.get(label, np.nan))
         label_scores = {label: label_scores[i] for i, label in enumerate(labels)}
         y_pred_dict[u_type].extend(y_pred)
 

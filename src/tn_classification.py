@@ -1,17 +1,16 @@
+import jax
+import time
+jax.config.update('jax_enable_x64', True) # enable 64-bit precision
 import numpy as onp
+from math import comb
+import jax.numpy as np
 import tensornetwork as tn
 tn.set_default_backend("jax")     # different backends are possible, see the tensornetwork documentation guide
-import jax
-jax.config.update('jax_enable_x64', True) # enable 64-bit precision
-import jax.numpy as np
-from jax import grad, random, jit
-from sklearn.metrics import accuracy_score, confusion_matrix
-from jax.example_libraries import optimizers 
-from math import comb
 import matplotlib.pyplot as plt
+from jax import grad, random, jit
 from scipy.stats import gaussian_kde
-import time
-import os
+from jax.example_libraries import optimizers 
+from sklearn.metrics import accuracy_score, confusion_matrix
 
 cols = [
     'Speed_t-2','Acceleration_t-2','Jerk_t-2','Turn_t-2',
@@ -20,10 +19,6 @@ cols = [
 ] 
 
 class FeatureMap:
-    """
-    Generalized high-dimensional feature map.
-    """
-
     def __init__(self, d=6, time_window_size=3):
         self.d = d
         self.time_window_size = time_window_size
@@ -31,87 +26,64 @@ class FeatureMap:
         self.eps = np.finfo(float).eps
         self.fitted = False
 
-    # FIT: compute normalization parameters (TRAIN ONLY)
     def fit(self, T):
-        """
-        Parameters
-        ----------
-        T : np.ndarray
-            Shape (n_samples, n_features)
-        """
-        processed_cols = []
+        n_features = T.shape[1]
+        self.shift = []       # pre-log additive shift
+        self.col_min = []
+        self.col_max = []
 
         for i, v in enumerate(self.featureVars * self.time_window_size):
             x = T[:, i].astype(float)
-
             if v in ['Acceleration', 'Jerk']:
                 x = np.abs(x)
-                x = x - x.min() + 1e-3
+                shift = float(x.min())
+                x = x - shift + 1e-3
             else:
-                x = x - x.min() + 1
+                shift = float(x.min())
+                x = x - shift + 1.0
 
+            self.shift.append(shift)
             x_log = np.log(x)
+            self.col_min.append(float(x_log.min()))
+            self.col_max.append(float(x_log.max()))
 
-            col_min = x_log.min()
-            col_max = x_log.max()
+        self.shift   = np.array(self.shift)
+        self.col_min = np.array(self.col_min)
+        self.col_max = np.array(self.col_max)
+        self.fitted  = True
 
-            processed_cols.append((col_min, col_max))
-
-        # store per-feature normalization stats
-        self.col_min = np.array([m for m, _ in processed_cols])
-        self.col_max = np.array([M for _, M in processed_cols])
-
-        self.fitted = True
-
-    # TRANSFORM: apply feature mapping
     def transform(self, T):
-        """
-        Parameters
-        ----------
-        T : (np.ndarray) Shape (n_samples, n_features)
-
-        Returns
-        -------
-        fvecs : (np.ndarray) Shape (n_samples, d, n_features)
-        """
         if not self.fitted:
-            raise RuntimeError("FeatureMap must be fitted before calling transform().")
+            raise RuntimeError("FeatureMap must be fitted before transform().")
 
         processed_cols = []
-
         for i, v in enumerate(self.featureVars * self.time_window_size):
             x = T[:, i].astype(float)
 
             if v in ['Acceleration', 'Jerk']:
                 x = np.abs(x)
-                x = x - x.min() + 1e-3
+                x = x - self.shift[i] + 1e-3
             else:
-                x = x - x.min() + 1
+                x = x - self.shift[i] + 1.0
 
+            x = np.clip(x, 1e-10, None)   # guard against log(<=0)
             x_log = np.log(x)
 
-            # FIXED normalization (from training)
             x_norm = (x_log - self.col_min[i]) / (
                 self.col_max[i] - self.col_min[i] + self.eps
             )
-
+            x_norm = np.clip(x_norm, 0.0, 1.0)
             processed_cols.append(x_norm)
 
-        X_proc = np.stack(processed_cols, axis=1)  # (n_samples, n_features)
-
-        # High-dimensional MPO feature map
-        theta = np.pi / 2 * X_proc
-        cos_t = np.cos(theta)
-        sin_t = np.sin(theta)
-
+        X_proc = np.stack(processed_cols, axis=1)
+        theta   = np.pi / 2 * X_proc
+        cos_t   = np.cos(theta)
+        sin_t   = np.sin(theta)
         n_samples, n_features = X_proc.shape
         fvecs = np.zeros((n_samples, self.d, n_features))
-
         for s in range(self.d):
             coeff = np.sqrt(comb(self.d - 1, s))
-            value = coeff * (cos_t ** (self.d - 1 - s)) * (sin_t ** s)
-            fvecs = fvecs.at[:, s, :].set(value)
-            
+            fvecs = fvecs.at[:, s, :].set(coeff * (cos_t ** (self.d - 1 - s)) * (sin_t ** s))
         return fvecs
 
 def rand_anomdet_MPO(N, d, b, p, S, mean, std):
@@ -436,21 +408,12 @@ def myprint(msg, verbose=True):
     if verbose:
         print(msg)
 
-def get_feature_fit(label, df_train_full, d=6, time_window_size=3):
-    colname = f"label_{label}"
-    df_train_pos = df_train_full[df_train_full[colname] == 1].reset_index(drop=True)
-    T_train = df_train_pos[cols].to_numpy()
+def get_feature_map(df_train_full, d=6, time_window_size=3):
+    df_train = df_train_full.reset_index(drop=True)
+    T_train = df_train[cols].to_numpy()
     feature_map = FeatureMap(d, time_window_size)
     feature_map.fit(T_train)
     return feature_map
-
-def get_feature_maps(df, d=6, time_window_size=3):
-    feature_maps = {}
-    unique_labels = df["label"].unique()
-    for label in unique_labels:
-        feature_map = get_feature_fit(label, df, d, time_window_size)
-        feature_maps[label] = feature_map
-    return feature_maps
 
 def train_label(label, df_train_full, train_args, MPO_models={}, feature_map=None, verbose=True):
     t_start = time.perf_counter()
@@ -686,7 +649,7 @@ def score_distribution(MPO_user_models, df_train_full, label_scores_train):
     plt.show()
     plt.close()
 
-def evaluate(df_full, MPO_user_models, feature_maps, purpose):
+def evaluate(df_full, MPO_user_models, feature_map, purpose):
     """
     Evaluate OvA MPO classifiers on the training/testing set.
 
@@ -700,14 +663,16 @@ def evaluate(df_full, MPO_user_models, feature_maps, purpose):
     label_scores : (np.ndarray) Array of shape (n_labels, n_samples) with MPO scores.
     y_pred : (np.ndarray) Predicted labels for all samples.
     """
-    labels = list(MPO_user_models.keys())
+    labels = sorted(set(list(MPO_user_models.keys()) + list(df_full["label"].unique())))
     T = df_full[cols].to_numpy()
 
     # Compute scores for each MPO
     label_scores = []
     for label in labels:
+        if label not in MPO_user_models:
+            label_scores.append(np.zeros(len(T)))
+            continue
         MPO = MPO_user_models[label]
-        feature_map = feature_maps[label]
         f_vecs = feature_map.transform(T)
         scores = []
         for fvec in f_vecs:

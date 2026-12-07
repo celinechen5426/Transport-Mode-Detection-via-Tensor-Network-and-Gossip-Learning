@@ -348,7 +348,7 @@ def generate_synthetic_users(df, n_syn=1,lat_noise=0.0001,lon_noise=0.0001,time_
     df_syn_all = pd.concat(df_syn_all, ignore_index=True)
     return df_syn_all
 
-def split_data(df, train_frac=0.8, shuffle=True, random_state=42):
+def split_data(df, train_frac=0.8, shuffle=False, random_state=42):
     """
     Selects a user's data and splits into train/test sets.
 
@@ -373,51 +373,3 @@ def split_data(df, train_frac=0.8, shuffle=True, random_state=42):
     df_test  = df_local.iloc[nTrain:nTrain+nTest].reset_index(drop=True)
     
     return df_train, df_test
-
-def forward_chaining_split(df_real_local, df_syn_local, n_splits=3, train_start_frac=0.4):
-    """
-    Forward chaining split for real and synthetic data simultaneously.
-    
-    Returns:
-        List of tuples:
-        (df_real_train, df_real_test,
-         df_syn_train,  df_syn_test)
-    """
-    df_real_local = df_real_local.copy().reset_index().rename(columns={'index': 'orig_idx'})
-    df_syn_local  = df_syn_local.copy().reset_index().rename(columns={'index': 'orig_idx'})
-
-    n_real = len(df_real_local)
-    n_syn  = len(df_syn_local)
-
-    splits = []
-
-    # Precompute test lengths
-    test_len_real = math.floor(n_real * (1 - train_start_frac) / n_splits)
-    test_len_syn  = math.floor(n_syn  * (1 - train_start_frac) / n_splits)
-
-    start_train_real = math.floor(n_real * train_start_frac)
-    start_train_syn  = math.floor(n_syn  * train_start_frac)
-
-    for i in range(n_splits):
-
-        train_end_real = start_train_real + i * test_len_real
-        train_end_syn  = start_train_syn  + i * test_len_syn
-
-        # Stop if exceeding
-        if train_end_real + test_len_real > n_real:
-            break
-        if train_end_syn + test_len_syn > n_syn:
-            break
-
-        df_real_train = df_real_local.iloc[:train_end_real].reset_index(drop=True)
-        df_real_test  = df_real_local.iloc[train_end_real:train_end_real + test_len_real].reset_index(drop=True)
-
-        df_syn_train  = df_syn_local.iloc[:train_end_syn].reset_index(drop=True)
-        df_syn_test   = df_syn_local.iloc[train_end_syn:train_end_syn + test_len_syn].reset_index(drop=True)
-
-        splits.append((
-            df_real_train, df_real_test,
-            df_syn_train, df_syn_test
-        ))
-
-    return splits
